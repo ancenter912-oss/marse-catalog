@@ -1,0 +1,8 @@
+{
+  "appId": "com.marse.catalog",
+  "appName": "Каталог Марсе",
+  "webDir": "app",
+  "server": {
+    "androidScheme": "https"
+  }
+}

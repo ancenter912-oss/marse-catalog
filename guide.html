@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог Марсе — инструкция для мерчендайзера</title>
+  <style>
+    :root {
+      --bg: #f2f3f5;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fb;
+      --text: #0b0d10;
+      --muted: #4a515c;
+      --line: #c9ced6;
+      --accent: #b3261e;
+      --accent-hover: #961e17;
+      --accent-text: #ffffff;
+      --badge-bg: #fdecea;
+      --badge-text: #961e17;
+      --code-bg: #eef0f4;
+      --callout-bg: #f7f8fa;
+      --shadow: 0 1px 3px rgba(11, 13, 16, 0.06), 0 1px 2px rgba(11, 13, 16, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101216;
+        --surface: #181b21;
+        --surface-alt: #20242c;
+        --text: #f2f4f7;
+        --muted: #a2aab6;
+        --line: #313743;
+        --accent: #e04f47;
+        --accent-hover: #eb665f;
+        --accent-text: #ffffff;
+        --badge-bg: rgba(224, 79, 71, 0.18);
+        --badge-text: #ff8e88;
+        --code-bg: #232832;
+        --callout-bg: #1e222a;
+        --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 600px) {
+      .container {
+        padding: 24px 20px 48px;
+      }
+
+      .card {
+        padding: 26px 28px;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Header & Download Block */
+    .hero {
+      border-top: 4px solid var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 600px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .actions-secondary {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .actions-secondary {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible,
+    summary:focus-visible,
+    .code-copy-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    .btn.is-copied {
+      border-color: #1e7e34;
+      background-color: rgba(30, 126, 52, 0.12);
+      color: var(--text);
+    }
+
+    .btn svg {
+      flex-shrink: 0;
+    }
+
+    /* Section Headings */
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Numbered Steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .steps > li {
+      counter-increment: step-counter;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .steps > li::before {
+      content: counter(step-counter);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 1px;
+    }
+
+    .step-content {
+      min-width: 0;
+    }
+
+    /* Callout Box */
+    .callout {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--callout-bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--muted);
+    }
+
+    .callout-title {
+      margin: 0 0 6px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    .callout a {
+      color: var(--accent);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    /* Feature List (Section 2) */
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--line);
+    }
+
+    .feature-item strong {
+      color: var(--text);
+    }
+
+    /* Info Blocks (Section 3) */
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-stack p {
+      margin: 0;
+    }
+
+    /* Inline Code & Badges */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+      background-color: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.92em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--code-bg);
+      border: 1px solid var(--line);
+    }
+
+    /* Admin Collapsible Details (Section 4) */
+    details.card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 600px) {
+      details summary {
+        padding: 18px 28px;
+      }
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-right: 2.5px solid var(--muted);
+      border-bottom: 2.5px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      margin-right: 4px;
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid var(--line);
+      background-color: var(--surface-alt);
+    }
+
+    details[open] summary::after {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+    }
+
+    .details-body {
+      padding: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .details-body {
+        padding: 24px 28px;
+      }
+    }
+
+    /* Copy-friendly Code Blocks */
+    .code-block {
+      margin-top: 8px;
+      display: flex;
+      align-items: stretch;
+      background-color: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-block code {
+      flex: 1;
+      display: block;
+      padding: 12px 14px;
+      background: transparent;
+      border-radius: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      user-select: all;
+      word-break: normal;
+      white-space: pre-wrap;
+    }
+
+    .code-copy-btn {
+      flex-shrink: 0;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 14px;
+      border: none;
+      border-left: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .code-copy-btn:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .note-muted {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Print Rules */
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #ffffff;
+        --text: #000000;
+        --muted: #333333;
+        --line: #bbbbbb;
+        --accent: #b3261e;
+        --accent-text: #ffffff;
+        --badge-bg: #f3f3f3;
+        --badge-text: #000000;
+        --code-bg: #f5f5f5;
+        --callout-bg: #f9f9f9;
+        --shadow: none;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+        line-height: 1.4;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #bbbbbb;
+        padding: 14pt 16pt;
+        margin-bottom: 12pt;
+        break-inside: avoid;
+      }
+
+      #copy-apk,
+      .copy-btn,
+      .code-copy-btn {
+        display: none !important;
+      }
+
+      .actions-secondary {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        min-height: auto;
+        padding: 6pt 10pt;
+        border: 1px solid #999999;
+        background: #ffffff !important;
+        color: #000000 !important;
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .btn::after {
+        content: " (" attr(href) ")";
+        font-weight: 400;
+        font-size: 9.5pt;
+        word-break: break-all;
+      }
+
+      details.card > * {
+        display: block !important;
+      }
+
+      details summary {
+        min-height: auto;
+        padding: 12pt 16pt;
+        border-bottom: 1px solid #bbbbbb;
+      }
+
+      details summary::after {
+        display: none;
+      }
+
+      .details-body {
+        padding: 12pt 16pt;
+      }
+
+      .steps > li,
+      .feature-item,
+      .callout {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Header & Direct Download Block -->
+    <header class="card hero">
+      <h1>Каталог Марсе — инструкция для мерчендайзера</h1>
+      <p class="subtitle">Офлайн-каталог (709 уникальных товаров) с быстрым поиском и отправкой фото клиентам</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ancenter912-oss/marse-catalog/releases/latest/download/MarseCatalog.apk" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Скачать APK для Android (~36 МБ)</span>
+        </a>
+
+        <div class="actions-secondary">
+          <a class="btn btn-secondary" href="https://ancenter912-oss.github.io/marse-catalog/" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Открыть веб-версию (iPhone / ПК)</span>
+          </a>
+
+          <button type="button" class="btn btn-secondary copy-btn" id="copy-apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Скопировать ссылку на APK</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Установка на телефон -->
+    <section class="card" aria-labelledby="sec-install">
+      <h2 id="sec-install"><span class="section-tag">1</span> Установка на телефон</h2>
+
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            Скачайте <code>MarseCatalog.apk</code> по красной кнопке выше (или откройте файл, присланный в мессенджере).
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            Нажмите на скачанный файл и при запросе Android разрешите установку из браузера или мессенджера.
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            Если Google Play Защита покажет предупреждение («Неизвестный разработчик»), нажмите <strong>«Подробнее» → «Установить всё равно»</strong> — приложение подписано собственным ключом каталога.
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            Откройте «Каталог Марсе» — все 709 товаров и фото уже вшиты внутрь и сразу работают без интернета (даже в режиме полёта).
+          </div>
+        </li>
+      </ol>
+
+      <aside class="callout" aria-label="Для iPhone или браузера">
+        <p class="callout-title">Для iPhone или работы в браузере</p>
+        <p>
+          Откройте в Safari <a href="https://ancenter912-oss.github.io/marse-catalog/" target="_blank" rel="noopener">https://ancenter912-oss.github.io/marse-catalog/</a> → нажмите <strong>«Поделиться»</strong> → выберите <strong>«На экран „Домой“»</strong> → откройте иконку и дождитесь статуса <span class="status-badge">✓ Офлайн-режим готов</span>.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Section 2: Как пользоваться при показе клиентам -->
+    <section class="card" aria-labelledby="sec-usage">
+      <h2 id="sec-usage"><span class="section-tag">2</span> Как пользоваться при показе клиентам</h2>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <strong>Быстрый поиск:</strong> понимает опечатки и русские/украинские названия одновременно (<code>печенье</code> / <code>печиво</code>, <code>конфеты</code> / <code>цукерки</code>, <code>пирожные</code> / <code>тістечка</code>), ищет по весу, описанию и сроку годности.
+        </li>
+        <li class="feature-item">
+          <strong>Фильтры в 1 касание:</strong> горизонтальные плашки категорий и брендов сверху + кнопка «Сбросить».
+        </li>
+        <li class="feature-item">
+          <strong>Режим презентации товара:</strong> тап по карточке открывает крупное фото; свайп влево/вправо листает товары; двойное касание или щипок двумя пальцами увеличивает фото до 5×; кнопка <code>✕</code> или системная кнопка «Назад» закрывает карточку; кнопка <code>◐</code> в шапке переключает светлую/тёмную тему.
+        </li>
+        <li class="feature-item">
+          <strong>Отправка клиенту («Поделиться»):</strong> кнопка внизу карточки сразу прикрепляет фото товара и готовое описание (название, бренд, вес/фасовка, срок годности, состав) для отправки в Viber, Telegram или WhatsApp.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 3: Как обновлять базу на телефоне -->
+    <section class="card" aria-labelledby="sec-update">
+      <h2 id="sec-update"><span class="section-tag">3</span> Как обновлять базу на телефоне</h2>
+
+      <div class="info-stack">
+        <p>
+          Переустанавливать APK не нужно! Когда телефон в сети, приложение само проверяет обновления в фоне.
+        </p>
+        <p>
+          Для ручной проверки прокрутите список вниз и нажмите <strong>«Обновить каталог»</strong>: скачаются только новые и изменившиеся фото, а при обрыве связи сохранится прежняя рабочая база.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: Памятка администратору -->
+    <details class="card" id="admin-details">
+      <summary>Для владельца: как добавить новые PDF и обновить каталог с ПК</summary>
+      <div class="details-body">
+        <ol class="steps">
+          <li>
+            <div class="step-content">
+              Положить новый PDF в <code>C:\Antigravity_project\Marse\raw_inputs\</code>, запустить <code>/catalog</code> в Claude Code (или <code>build_catalog.py prepare</code> → распознавание → <code>build_catalog.py apply</code>), проверить нарезку в <code>review.html</code>.
+            </div>
+          </li>
+          <li>
+            <div class="step-content">
+              <div>Опубликовать обновление «по воздуху» без пересборки APK:</div>
+              <div class="code-block">
+                <code>.\.venv\Scripts\python.exe build_release.py --skip-apk --publish-ota</code>
+                <button type="button" class="code-copy-btn copy-btn" data-copy=".\.venv\Scripts\python.exe build_release.py --skip-apk --publish-ota">Копировать</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="step-content">
+              <div>Полная пересборка подписанного APK + OTA:</div>
+              <div class="code-block">
+                <code>.\.venv\Scripts\python.exe build_release.py --publish-ota</code>
+                <button type="button" class="code-copy-btn copy-btn" data-copy=".\.venv\Scripts\python.exe build_release.py --publish-ota">Копировать</button>
+              </div>
+              <div class="note-muted">Обязательно храните резервную копию папки <code>keystore/</code>, чтобы APK ставился поверх старого.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    (function () {
+      var APK_URL = "https://github.com/ancenter912-oss/marse-catalog/releases/latest/download/MarseCatalog.apk";
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error("execCommand failed"));
+            }
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      var copyApkBtn = document.getElementById("copy-apk");
+      if (copyApkBtn) {
+        var labelSpan = copyApkBtn.querySelector("span");
+        var defaultText = labelSpan ? labelSpan.textContent : "Скопировать ссылку на APK";
+        var resetTimer = null;
+
+        copyApkBtn.addEventListener("click", function () {
+          copyText(APK_URL).then(function () {
+            if (labelSpan) {
+              labelSpan.textContent = "Ссылка скопирована!";
+            } else {
+              copyApkBtn.textContent = "Ссылка скопирована!";
+            }
+            copyApkBtn.classList.add("is-copied");
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              if (labelSpan) {
+                labelSpan.textContent = defaultText;
+              } else {
+                copyApkBtn.textContent = defaultText;
+              }
+              copyApkBtn.classList.remove("is-copied");
+            }, 2500);
+          }).catch(function () {
+            window.prompt("Скопируйте ссылку на APK:", APK_URL);
+          });
+        });
+      }
+
+      var codeButtons = document.querySelectorAll(".code-copy-btn");
+      codeButtons.forEach(function (btn) {
+        var orig = btn.textContent;
+        var timer = null;
+        btn.addEventListener("click", function () {
+          var cmd = btn.getAttribute("data-copy") || "";
+          copyText(cmd).then(function () {
+            btn.textContent = "Готово";
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.textContent = orig;
+            }, 2000);
+          }).catch(function () {
+            window.prompt("Скопируйте команду:", cmd);
+          });
+        });
+      });
+
+      window.addEventListener("beforeprint", function () {
+        var detailsList = document.querySelectorAll("details");
+        detailsList.forEach(function (el) {
+          el.setAttribute("open", "");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
