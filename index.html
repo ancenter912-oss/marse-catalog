@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Каталог мерчендайзера</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="ota-base-url" content="https://ancenter912-oss.github.io/marse-catalog/">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="update-bar">
+      <div class="update-info">
+        <span id="offline-state">Подготовка офлайн-режима…</span>
+        <span id="catalog-date"></span>
+      </div>
+      <button id="update" type="button" class="update-btn">↻ Обновить базу</button>
+    </div>
+    <div class="search-row">
+      <div class="search-box">
+        <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Поиск товара…" aria-label="Поиск">
+        <button id="clear" type="button" class="clear" aria-label="Очистить" hidden>✕</button>
+      </div>
+      <button id="theme" type="button" class="icon-button" aria-label="Сменить тему">◐</button>
+    </div>
+    <div class="mode-tabs" role="tablist" aria-label="Списки каталога">
+      <button id="tab-all" type="button" class="mode-tab" role="tab" aria-selected="true">Весь каталог <small id="tab-all-count"></small></button>
+      <button id="tab-perishable" type="button" class="mode-tab" role="tab" aria-selected="false">⏱ Скоропорт 7–21 дн. <small id="tab-perishable-count"></small></button>
+    </div>
+    <div id="categories" class="chips" aria-label="Категории"></div>
+    <div id="brands" class="chips chips-secondary" aria-label="Бренды"></div>
+  </header>
+
+  <main>
+    <div class="status">
+      <span id="count"></span>
+      <button id="reset" type="button" class="link" hidden>Сбросить</button>
+    </div>
+    <ul id="list" class="list"></ul>
+    <div id="more"></div>
+    <p id="empty" class="empty" hidden>Ничего не найдено</p>
+    <footer class="footer">
+      <button id="install" type="button" class="big-button secondary" hidden>Установить на экран</button>
+      <details id="admin-help">
+        <summary>Как обновить базу</summary>
+        <ol>
+          <li>На ПК положите новые файлы в raw_inputs и выполните /catalog в Claude Code.</li>
+          <li>Распакуйте архив из dist поверх папки приложения на хостинге (data, assets, sw.js).</li>
+          <li>На телефоне с интернетом нажмите «Обновить базу» вверху приложения.</li>
+        </ol>
+      </details>
+    </footer>
+  </main>
+
+  <section id="viewer" class="viewer" hidden aria-modal="true" role="dialog">
+    <div id="stage" class="stage">
+      <img id="photo" alt="" draggable="false">
+      <button id="close" type="button" class="close" aria-label="Закрыть">✕</button>
+      <span id="position" class="position"></span>
+    </div>
+    <div id="details" class="details">
+      <h2 id="v-name"></h2>
+      <div class="plates">
+        <div class="plate" data-field="weight"><span>Вес / фасовка</span><strong></strong></div>
+        <div class="plate" data-field="shelf_life"><span>Срок годности</span><strong></strong></div>
+        <div class="plate wide" data-field="brand"><span>Бренд</span><strong></strong></div>
+        <div class="plate wide text" data-field="description"><span>Описание</span><strong></strong></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="share" type="button" class="big-button">Поделиться</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button id="toast-action" type="button" hidden></button>
+  </div>
+
+  <script src="native-ota.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
